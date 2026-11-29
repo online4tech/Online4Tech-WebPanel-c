@@ -13,6 +13,9 @@ PORT = int(os.environ.get("O4T_PORT", "9090"))
 CONF = os.environ.get("O4T_CONF", "/etc/o4t_panel")
 BASE = os.path.dirname(os.path.abspath(__file__))
 PIN_FILE = os.path.join(CONF, "pin")
+USER_LIB = os.path.join(CONF, "library_user.json")
+LIB_FILE = os.path.join(BASE, "library.json")
+LIB_CATS = ("tools", "system", "plugins", "network")
 PID_FILE = os.path.join(CONF, "panel.pid")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import iptv_tools as it
@@ -352,6 +355,25 @@ def xtream_check(line):
 
 
 PKG_RE = re.compile(r"^[A-Za-z0-9._+\-]{1,120}$")
+
+
+def lib_items():
+    out = []
+    for path, builtin in ((LIB_FILE, True), (USER_LIB, False)):
+        try:
+            for x in json.load(open(path, encoding="utf-8")):
+                x["builtin"] = builtin
+                out.append(x)
+        except Exception:
+            pass
+    return out
+
+
+def lib_user_write(items):
+    os.makedirs(CONF, exist_ok=True)
+    keep = [dict((k, v) for k, v in x.items() if k != "builtin") for x in items if not x.get("builtin")]
+    with open(USER_LIB, "w", encoding="utf-8") as f:
+        json.dump(keep, f, ensure_ascii=False, indent=1)
 _inst = {"t": 0, "s": set()}
 
 
@@ -451,6 +473,13 @@ class H(BaseHTTPRequestHandler):
             return self.json_({"scripts": scripts(), "procs": [l.strip() for l in ps.splitlines() if l.strip()]})
         if path == "/api/iptv":
             return self.json_({"ok": True, "targets": iptv_view()})
+        if path == "/api/library":
+            items = lib_items()
+            inst = installed() if any(x.get("pkg") for x in items) else set()
+            for x in items:
+                if x.get("pkg"):
+                    x["installed"] = x["pkg"] in inst
+            return self.json_({"ok": True, "items": items})
         if path == "/api/iptv_plugins":
             return self.json_({"ok": True, "plugins": it.plugins_status()})
         if path == "/api/emu":
@@ -573,6 +602,38 @@ class H(BaseHTTPRequestHandler):
                 cmd += ("; " if cmd else "") + "sleep 1; /etc/init.d/%s start" % name
                 cmd += "; [ -L /etc/init.d/softcam ] && ln -sf /etc/init.d/%s /etc/init.d/softcam; echo switched" % name
             return self.json_({"ok": True, "job": start_job(cmd)})
+        if path == "/api/lib_run":
+            x = next((y for y in lib_items() if y.get("id") == b.get("id")), None)
+            act = b.get("action")
+            if not x:
+                return self.json_({"ok": False, "error": "unknown item"}, 404)
+            if x.get("pkg"):
+                if not PKG_RE.match(x["pkg"]) or act not in ("install", "remove"):
+                    return self.json_({"ok": False, "error": "bad request"}, 400)
+                _inst["t"] = 0
+                return self.json_({"ok": True, "job": start_job("opkg %s %s" % (act, x["pkg"]))})
+            if act != "run" or not x.get("cmd"):
+                return self.json_({"ok": False, "error": "bad request"}, 400)
+            _inst["t"] = 0
+            return self.json_({"ok": True, "job": start_job(x["cmd"])})
+        if path == "/api/lib_save":
+            title, cmd = str(b.get("title", "")).strip(), str(b.get("cmd", "")).strip()
+            cat, desc, iid = b.get("cat"), str(b.get("desc", "")).strip()[:200], str(b.get("id", ""))
+            if not (1 <= len(title) <= 60) or not (1 <= len(cmd) <= 1500) or cat not in LIB_CATS:
+                return self.json_({"ok": False, "error": "bad fields"}, 400)
+            items = lib_items()
+            ex = next((y for y in items if y.get("id") == iid and not y.get("builtin")), None)
+            if ex:
+                ex.update({"title": title, "cat": cat, "cmd": cmd, "desc": desc})
+            else:
+                items.append({"id": "u_" + os.urandom(4).hex(), "title": title, "cat": cat, "cmd": cmd, "desc": desc, "builtin": False})
+            lib_user_write(items)
+            return self.json_({"ok": True})
+        if path == "/api/lib_delete":
+            items = lib_items()
+            keep = [y for y in items if not (y.get("id") == b.get("id") and not y.get("builtin"))]
+            lib_user_write(keep)
+            return self.json_({"ok": True})
         if path == "/api/iptv_smart":
             p = it.parse_any(str(b.get("text", "")))
             if not p:

@@ -1,0 +1,184 @@
+[
+ {
+  "id": "htop",
+  "cat": "tools",
+  "ar": "htop",
+  "en": "htop",
+  "desc_ar": "مراقب العمليات: استهلاك المعالج والرام لكل عملية",
+  "desc_en": "Process monitor: CPU and RAM per process",
+  "pkg": "htop"
+ },
+ {
+  "id": "nano",
+  "cat": "tools",
+  "ar": "nano",
+  "en": "nano",
+  "desc_ar": "محرر نصوص بسيط للطرفية",
+  "desc_en": "Simple terminal text editor",
+  "pkg": "nano"
+ },
+ {
+  "id": "mc",
+  "cat": "tools",
+  "ar": "Midnight Commander",
+  "en": "Midnight Commander",
+  "desc_ar": "مدير ملفات للطرفية",
+  "desc_en": "Terminal file manager",
+  "pkg": "mc"
+ },
+ {
+  "id": "curl",
+  "cat": "tools",
+  "ar": "curl",
+  "en": "curl",
+  "desc_ar": "أداة تحميل وفحص الروابط",
+  "desc_en": "Download / test URLs from the terminal",
+  "pkg": "curl"
+ },
+ {
+  "id": "ffmpeg",
+  "cat": "tools",
+  "ar": "ffmpeg",
+  "en": "ffmpeg",
+  "desc_ar": "تحويل وفحص ملفات الفيديو والصوت",
+  "desc_en": "Convert / inspect audio and video",
+  "pkg": "ffmpeg"
+ },
+ {
+  "id": "pyreq",
+  "cat": "tools",
+  "ar": "python3-requests",
+  "en": "python3-requests",
+  "desc_ar": "مكتبة بايثون تحتاجها بعض البلجنات",
+  "desc_en": "Python library needed by some plugins",
+  "pkg": "python3-requests"
+ },
+ {
+  "id": "ntfs3g",
+  "cat": "system",
+  "ar": "دعم أقراص NTFS",
+  "en": "NTFS disk support",
+  "desc_ar": "قراءة وكتابة الهارد بنظام NTFS",
+  "desc_en": "Read / write NTFS drives",
+  "pkg": "ntfs-3g"
+ },
+ {
+  "id": "tzdata",
+  "cat": "system",
+  "ar": "بيانات المناطق الزمنية",
+  "en": "Timezone data",
+  "desc_ar": "لضبط التوقيت المحلي بشكل صحيح",
+  "desc_en": "Needed for correct local time",
+  "pkg": "tzdata"
+ },
+ {
+  "id": "exteplayer3",
+  "cat": "system",
+  "ar": "exteplayer3",
+  "en": "exteplayer3",
+  "desc_ar": "مشغّل بديل لقنوات IPTV عند وجود مشاكل تشغيل",
+  "desc_en": "Alternative player for IPTV streams",
+  "pkg": "exteplayer3"
+ },
+ {
+  "id": "openwebif",
+  "cat": "plugins",
+  "ar": "OpenWebif",
+  "en": "OpenWebif",
+  "desc_ar": "واجهة ويب رسمية للتحكم في الرسيفر",
+  "desc_en": "Official web interface for the receiver",
+  "pkg": "enigma2-plugin-extensions-openwebif"
+ },
+ {
+  "id": "epgimport",
+  "cat": "plugins",
+  "ar": "EPG Import",
+  "en": "EPG Import",
+  "desc_ar": "استيراد دليل البرامج (EPG) من مصادر خارجية",
+  "desc_en": "Import EPG data from external sources",
+  "pkg": "enigma2-plugin-extensions-epgimport"
+ },
+ {
+  "id": "streamlinksrv",
+  "cat": "plugins",
+  "ar": "StreamlinkProxy",
+  "en": "StreamlinkProxy",
+  "desc_ar": "تشغيل روابط البث عبر Streamlink",
+  "desc_en": "Play streams through Streamlink",
+  "pkg": "enigma2-plugin-extensions-streamlinksrv"
+ },
+ {
+  "id": "xstreamity",
+  "cat": "plugins",
+  "ar": "XStreamity (المثبّت الرسمي)",
+  "en": "XStreamity (official installer)",
+  "desc_ar": "بلجن IPTV يدعم Live وVOD وSeries. يحمّل المثبّت الرسمي من GitHub وقد يعيد تشغيل الواجهة",
+  "desc_en": "IPTV plugin (Live, VOD, Series). Runs the official installer from GitHub and may restart the GUI",
+  "cmd": "wget -q --no-check-certificate https://raw.githubusercontent.com/kiddac/XStreamity/master/installer.sh -O /tmp/xs_installer.sh && /bin/sh /tmp/xs_installer.sh; rm -f /tmp/xs_installer.sh",
+  "confirm": true
+ },
+ {
+  "id": "opkg_update",
+  "cat": "system",
+  "ar": "تحديث قوائم الحزم",
+  "en": "Update package lists",
+  "desc_ar": "opkg update",
+  "desc_en": "opkg update",
+  "cmd": "opkg update"
+ },
+ {
+  "id": "opkg_upgrade",
+  "cat": "system",
+  "ar": "ترقية كل الحزم",
+  "en": "Upgrade all packages",
+  "desc_ar": "تحديث كل الحزم المثبتة (قد يأخذ وقتًا)",
+  "desc_en": "Upgrade every installed package (may take a while)",
+  "cmd": "opkg update && opkg upgrade",
+  "confirm": true
+ },
+ {
+  "id": "opkg_unlock",
+  "cat": "system",
+  "ar": "فك قفل opkg",
+  "en": "Unlock opkg",
+  "desc_ar": "لو ظهرت رسالة أن opkg مشغول",
+  "desc_en": "If opkg says it is locked",
+  "cmd": "rm -f /var/lib/opkg/lock /var/run/opkg.lock; echo done"
+ },
+ {
+  "id": "pyver",
+  "cat": "system",
+  "ar": "إصدار بايثون والصورة",
+  "en": "Python and image version",
+  "desc_ar": "معلومات للتشخيص",
+  "desc_en": "Diagnostic info",
+  "cmd": "python3 --version; cat /etc/image-version 2>/dev/null | head -8"
+ },
+ {
+  "id": "ping_ip",
+  "cat": "network",
+  "ar": "فحص الإنترنت",
+  "en": "Internet test",
+  "desc_ar": "ping إلى 8.8.8.8",
+  "desc_en": "ping 8.8.8.8",
+  "cmd": "ping -c 4 8.8.8.8"
+ },
+ {
+  "id": "ping_dns",
+  "cat": "network",
+  "ar": "فحص DNS",
+  "en": "DNS test",
+  "desc_ar": "ping إلى github.com",
+  "desc_en": "ping github.com",
+  "cmd": "ping -c 3 github.com"
+ },
+ {
+  "id": "ifconfig",
+  "cat": "network",
+  "ar": "معلومات الشبكة",
+  "en": "Network info",
+  "desc_ar": "عناوين الشبكة والـ IP",
+  "desc_en": "Interfaces and IP addresses",
+  "cmd": "ifconfig 2>/dev/null || ip addr"
+ }
+]

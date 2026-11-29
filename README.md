@@ -4,22 +4,29 @@
 
 An **Enigma2** plugin (Python 3) that opens a web control panel at `http://RECEIVER-IP:9090`.
 
-## التركيب السريع / Quick install
+## رفع الملفات على GitHub (مرة واحدة)
 
-من الرسيفر (Telnet أو SSH) نفّذ سطرًا واحدًا:
+1. أنشئ ريبو جديد باسم **Online4Tech-WebPanel-c** على حساب `online4tech`، ويجب أن يكون **Public** (لو كان Private لن يعمل أمر التركيب ويعطي 404).
+2. ارفع محتويات هذا المجلد كما هي (المجلدات والملفات) على الفرع `main`: `install.sh` و`README.md` و`build_ipk.sh` و`CONTROL/` و`Online4TechWebControl/` (يشمل `plugin.png`).
+3. افتح الرابط التالي في المتصفح وتأكد أنه يعرض نص السكربت:
+   `https://raw.githubusercontent.com/online4tech/Online4Tech-WebPanel-c/main/install.sh`
+
+## التركيب على الرسيفر / Install
+
+من الرسيفر (Telnet أو SSH) نفّذ سطرًا واحدًا، وهو يحمّل ملفات البلجن مباشرة من الريبو بدون ipk:
 
 ```
-wget -qO- https://raw.githubusercontent.com/online4tech/Online4Tech-WebPanel/main/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/online4tech/Online4Tech-WebPanel-c/main/install.sh | sh
 ```
 
-أو يدويًا: ارفع ملف الـ `.ipk` إلى `/tmp` ثم:
-
-```
-opkg install /tmp/enigma2-plugin-extensions-online4tech-web-control_1.5_all.ipk
-```
-
-أعد تشغيل الواجهة، ثم افتح **Plugins > online4tech-web-control** واضغط **الأخضر**.
+يعيد تشغيل الواجهة تلقائيًا، ثم افتح **Plugins > online4tech-web-control** واضغط **الأخضر**.
 الرمز السري (PIN) يظهر على شاشة البلجن، وتدخل به من المتصفح.
+
+تركيب بديل بالـ ipk: ارفع ملف `enigma2-plugin-extensions-online4tech-web-control_1.7_all.ipk` إلى `/tmp` ثم:
+
+```
+opkg install /tmp/enigma2-plugin-extensions-online4tech-web-control_1.7_all.ipk
+```
 
 ## المميزات / Features
 
@@ -44,15 +51,14 @@ opkg install /tmp/enigma2-plugin-extensions-online4tech-web-control_1.5_all.ipk
 
 ```
 opkg remove enigma2-plugin-extensions-online4tech-web-control
-rm -rf /etc/o4t_panel
+rm -rf /usr/lib/enigma2/python/Plugins/Extensions/Online4TechWebControl /etc/o4t_panel
 ```
 
 ## هيكل المشروع / Structure
 
 ```
-Online4Tech-WebPanel/
+Online4Tech-WebPanel-c/
 ├── install.sh              # التركيب بسطر واحد
-├── enigma2-plugin-extensions-online4tech-web-control_1.5_all.ipk
 ├── build_ipk.sh            # إعادة بناء الـ ipk
 ├── CONTROL/                # بيانات الحزمة
 └── Online4TechWebControl/       # كود البلجن
@@ -96,3 +102,9 @@ opkg remove enigma2-plugin-extensions-online4techpanel
 ```
 
 رمز الدخول (PIN) والإعدادات في `/etc/o4t_panel` تبقى كما هي.
+
+## مكتبة الأوامر / Command library (v1.6)
+
+تبويب **المكتبة**: قائمة جاهزة (أدوات، النظام، بلجنات، الشبكة) تختار منها وتثبّت بضغطة، ويظهر بجانب كل حزمة هل هي مثبّتة أم لا، مع عرض الأمر الذي سيُنفَّذ.
+- القائمة الجاهزة في ملف `library.json` داخل مجلد البلجن، وتقدر تضيف عليها في الريبو.
+- تقدر من الواجهة إضافة أوامرك الخاصة وتعديلها وحذفها (قسم **أوامري**)، وتُحفظ في `/etc/o4t_panel/library_user.json` ولا تضيع عند تحديث البلجن.

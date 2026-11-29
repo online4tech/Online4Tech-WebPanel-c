@@ -181,7 +181,7 @@ def sessionstart(reason, **kwargs):
 
 def Plugins(**kwargs):
     return [
-        PluginDescriptor(name="online4tech-web-control",
+        PluginDescriptor(name="online4tech-web-control", icon="plugin.png",
                          description="Web panel on port 9090 (commands, install, services, files)",
                          where=[PluginDescriptor.WHERE_PLUGINMENU,
                                 PluginDescriptor.WHERE_EXTENSIONSMENU],

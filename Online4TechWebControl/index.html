@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
 
 <header><h1>online4tech-web-control</h1><button id="langBtn">EN</button><button id="outBtn" data-i="logout"></button></header>
 <nav id="nav">
-<button data-tab="dash" class="on" data-i="dash"></button><button data-tab="cmds" data-i="cmds"></button><button data-tab="inst" data-i="inst"></button><button data-tab="iptv" data-i="iptv"></button>
+<button data-tab="dash" class="on" data-i="dash"></button><button data-tab="cmds" data-i="cmds"></button><button data-tab="inst" data-i="inst"></button><button data-tab="lib" data-i="lib"></button><button data-tab="iptv" data-i="iptv"></button>
 <button data-tab="emu" data-i="emu"></button><button data-tab="serv" data-i="serv"></button><button data-tab="files" data-i="files"></button><button data-tab="term" data-i="term"></button>
 </nav>
 <main>
@@ -58,6 +58,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
 
 <section class="tab" id="tab-cmds"><div class="btns" id="cmdBtns"></div><div class="con" id="cmdCon"></div></section>
 
+<section class="tab" id="tab-lib">
+<div class="row"><input id="libQ" data-p="lib_search"></div>
+<div id="libCats" class="btns" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))"></div>
+<div class="card list" id="libList" style="margin-bottom:12px"></div>
+<div class="con" id="libCon" style="margin-bottom:12px"></div>
+<div class="card" id="lbForm"><h3 data-i="lib_add"></h3><input type="hidden" id="lbId">
+<div class="row"><input id="lbTitle" data-p="lib_title"><select id="lbCat" style="background:#0f1923;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px"><option value="tools" data-i="cat_tools"></option><option value="system" data-i="cat_system"></option><option value="plugins" data-i="cat_plugins"></option><option value="network" data-i="cat_network"></option></select></div>
+<textarea id="lbCmd" dir="ltr" data-p="lib_cmd" spellcheck="false" style="min-height:80px"></textarea>
+<div class="row" style="margin-top:10px"><input id="lbDesc" data-p="lib_desc"></div>
+<button class="ok" id="lbSave" data-i="save"></button></div></section>
 <section class="tab" id="tab-inst">
 <div class="row"><input id="pkgQ" data-p="search_ph"><button id="pkgGo" data-i="search"></button></div>
 <div class="card list" id="pkgList" style="margin-bottom:12px"></div>
@@ -89,18 +99,18 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
 
 <section class="tab" id="tab-term"><div class="row"><input id="termIn" dir="ltr" data-p="cmd_ph"><button id="termGo" data-i="run"></button></div><div class="con" id="termCon" style="min-height:300px"></div></section>
 </main>
-<footer>online4tech-web-control v1.5</footer>
+<footer>online4tech-web-control v1.7</footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T={ar:{login_hint:"أدخل الرمز الظاهر على شاشة الرسيفر داخل البلجن",login:"دخول",logout:"خروج",wrong:"الرمز غير صحيح",locked:"محاولات كثيرة، انتظر دقيقة",
 dash:"الرئيسية",cmds:"الأوامر",inst:"التثبيت",serv:"الخدمات",files:"الملفات",term:"الطرفية",cpu:"المعالج",ram:"الرام",flash:"الفلاش",disk:"القرص",temp:"الحرارة",uptime:"مدة التشغيل",ip:"العنوان",image:"الصورة",load:"الحِمل",
 search:"بحث",search_ph:"اسم الحزمة (مثال: oscam)",inst_url:"تثبيت من رابط",install:"تثبيت",remove:"حذف",installed:"مثبّتة",procs:"العمليات الجارية",none:"لا يوجد",
-start:"تشغيل",stop:"إيقاف",restart:"إعادة",save:"حفظ",close:"إغلاق",saved:"تم الحفظ",run:"تنفيذ",cmd_ph:"اكتب أمراً ثم Enter",confirm:"هل أنت متأكد؟",running:"جارٍ التنفيذ...",done:"انتهى",scheduled:"سيتم التنفيذ خلال ثوانٍ",roots:"المجلدات",up:"للأعلى",err:"خطأ",sm_ph:"الصق سطر الـ IPTV بأي صيغة: رابط M3U أو get.php أو سيرفر|يوزر|باسورد أو Server / Username / Password",sm_bq:"أضف القنوات للمفضلة (Live / VOD / Series)",sm_nest:"باقات داخل كل قسم (وإلا قائمة واحدة بعناوين)",sm_ser:"أقصى عدد مسلسلات تُحمَّل (0 = تخطي)",parsed:"تم التعرف على",added_to:"أُضيف إلى",exists:"موجود من قبل",created_note:"لا يوجد بلجن IPTV: تم إنشاء ملف القوائم لـ XStreamity",plugins:"بلجنات IPTV على الرسيفر",notinst:"غير مثبّت",recommend:"لا يوجد بلجن IPTV. أنصح بـ XStreamity (يدعم Live وVOD وSeries وحسابات Xtream Codes).",install_x:"تثبيت XStreamity",confirm_inst:"سيتم تحميل وتشغيل مثبّت XStreamity الرسمي من GitHub. متأكد؟",to_fav:"للمفضلة",nocred:"ما لقيت يوزر وباسورد في الرابط",extracted:"تم استخراج",emu:"الإيمو",active:"يعمل",stopped:"متوقف",is_default:"الافتراضي",switch_to:"تشغيل هذا",chk:"فحص الاشتراك",st:"الحالة",exp:"ينتهي في",left:"المتبقي",days:"يوم",unl:"غير محدد",conn:"الاتصالات",trial:"تجريبي",expired:"منتهي",iptv:"IPTV",iptv_add:"إضافة اشتراك IPTV",name_ph:"اسم القائمة",host_ph:"السيرفر (مثال: example.com)",user_ph:"اسم المستخدم",pass_ph:"كلمة المرور",url_ph:"أو رابط جاهز (اختياري، بدل الحقول فوق)",add:"إضافة",del:"حذف",noplugin:"البلجن غير مثبّت على الرسيفر",added:"تمت الإضافة. افتح البلجن وحدّث القوائم"},
+start:"تشغيل",stop:"إيقاف",restart:"إعادة",save:"حفظ",close:"إغلاق",saved:"تم الحفظ",run:"تنفيذ",cmd_ph:"اكتب أمراً ثم Enter",confirm:"هل أنت متأكد؟",running:"جارٍ التنفيذ...",done:"انتهى",scheduled:"سيتم التنفيذ خلال ثوانٍ",roots:"المجلدات",up:"للأعلى",err:"خطأ",lib:"المكتبة",lib_search:"ابحث في المكتبة",cat_all:"الكل",cat_tools:"أدوات",cat_system:"النظام",cat_plugins:"بلجنات",cat_network:"الشبكة",cat_mine:"أوامري",lib_add:"إضافة / تعديل أمر خاص بي",lib_title:"اسم الأمر",lib_cmd:"الأمر (يُنفَّذ على الرسيفر)",lib_desc:"وصف (اختياري)",edit:"تعديل",sm_ph:"الصق سطر الـ IPTV بأي صيغة: رابط M3U أو get.php أو سيرفر|يوزر|باسورد أو Server / Username / Password",sm_bq:"أضف القنوات للمفضلة (Live / VOD / Series)",sm_nest:"باقات داخل كل قسم (وإلا قائمة واحدة بعناوين)",sm_ser:"أقصى عدد مسلسلات تُحمَّل (0 = تخطي)",parsed:"تم التعرف على",added_to:"أُضيف إلى",exists:"موجود من قبل",created_note:"لا يوجد بلجن IPTV: تم إنشاء ملف القوائم لـ XStreamity",plugins:"بلجنات IPTV على الرسيفر",notinst:"غير مثبّت",recommend:"لا يوجد بلجن IPTV. أنصح بـ XStreamity (يدعم Live وVOD وSeries وحسابات Xtream Codes).",install_x:"تثبيت XStreamity",confirm_inst:"سيتم تحميل وتشغيل مثبّت XStreamity الرسمي من GitHub. متأكد؟",to_fav:"للمفضلة",nocred:"ما لقيت يوزر وباسورد في الرابط",extracted:"تم استخراج",emu:"الإيمو",active:"يعمل",stopped:"متوقف",is_default:"الافتراضي",switch_to:"تشغيل هذا",chk:"فحص الاشتراك",st:"الحالة",exp:"ينتهي في",left:"المتبقي",days:"يوم",unl:"غير محدد",conn:"الاتصالات",trial:"تجريبي",expired:"منتهي",iptv:"IPTV",iptv_add:"إضافة اشتراك IPTV",name_ph:"اسم القائمة",host_ph:"السيرفر (مثال: example.com)",user_ph:"اسم المستخدم",pass_ph:"كلمة المرور",url_ph:"أو رابط جاهز (اختياري، بدل الحقول فوق)",add:"إضافة",del:"حذف",noplugin:"البلجن غير مثبّت على الرسيفر",added:"تمت الإضافة. افتح البلجن وحدّث القوائم"},
 en:{login_hint:"Enter the PIN shown on the receiver screen in the plugin",login:"Login",logout:"Logout",wrong:"Wrong PIN",locked:"Too many attempts, wait a minute",
 dash:"Dashboard",cmds:"Commands",inst:"Install",serv:"Services",files:"Files",term:"Terminal",cpu:"CPU",ram:"RAM",flash:"Flash",disk:"Disk",temp:"Temp",uptime:"Uptime",ip:"Address",image:"Image",load:"Load",
 search:"Search",search_ph:"Package name (e.g. oscam)",inst_url:"Install from URL",install:"Install",remove:"Remove",installed:"installed",procs:"Running processes",none:"None",
-start:"Start",stop:"Stop",restart:"Restart",save:"Save",close:"Close",saved:"Saved",run:"Run",cmd_ph:"Type a command and press Enter",confirm:"Are you sure?",running:"Running...",done:"Done",scheduled:"Will run in a few seconds",roots:"Folders",up:"Up",err:"Error",sm_ph:"Paste your IPTV line in any format: M3U link, get.php, host|user|pass or Server / Username / Password",sm_bq:"Add channels to favourites (Live / VOD / Series)",sm_nest:"Category bouquets inside each section (otherwise one list with headers)",sm_ser:"Max series to load (0 = skip)",parsed:"Detected",added_to:"Added to",exists:"already exists",created_note:"No IPTV plugin found: created the XStreamity playlist file",plugins:"IPTV plugins on this receiver",notinst:"Not installed",recommend:"No IPTV plugin found. I recommend XStreamity (supports Live, VOD, Series and Xtream Codes accounts).",install_x:"Install XStreamity",confirm_inst:"This downloads and runs the official XStreamity installer from GitHub. Continue?",to_fav:"To favourites",nocred:"No username/password found in this link",extracted:"Extracted",emu:"Emu",active:"Running",stopped:"Stopped",is_default:"Default",switch_to:"Switch to this",chk:"Check subscription",st:"Status",exp:"Expires",left:"Left",days:"days",unl:"No expiry set",conn:"Connections",trial:"Trial",expired:"Expired",iptv:"IPTV",iptv_add:"Add IPTV subscription",name_ph:"List name",host_ph:"Server (e.g. example.com)",user_ph:"Username",pass_ph:"Password",url_ph:"Or a ready URL (optional, replaces the fields above)",add:"Add",del:"Delete",noplugin:"Plugin is not installed on this receiver",added:"Added. Open the plugin and reload the lists"}};
+start:"Start",stop:"Stop",restart:"Restart",save:"Save",close:"Close",saved:"Saved",run:"Run",cmd_ph:"Type a command and press Enter",confirm:"Are you sure?",running:"Running...",done:"Done",scheduled:"Will run in a few seconds",roots:"Folders",up:"Up",err:"Error",lib:"Library",lib_search:"Search the library",cat_all:"All",cat_tools:"Tools",cat_system:"System",cat_plugins:"Plugins",cat_network:"Network",cat_mine:"My commands",lib_add:"Add / edit my own command",lib_title:"Command name",lib_cmd:"Command (runs on the receiver)",lib_desc:"Description (optional)",edit:"Edit",sm_ph:"Paste your IPTV line in any format: M3U link, get.php, host|user|pass or Server / Username / Password",sm_bq:"Add channels to favourites (Live / VOD / Series)",sm_nest:"Category bouquets inside each section (otherwise one list with headers)",sm_ser:"Max series to load (0 = skip)",parsed:"Detected",added_to:"Added to",exists:"already exists",created_note:"No IPTV plugin found: created the XStreamity playlist file",plugins:"IPTV plugins on this receiver",notinst:"Not installed",recommend:"No IPTV plugin found. I recommend XStreamity (supports Live, VOD, Series and Xtream Codes accounts).",install_x:"Install XStreamity",confirm_inst:"This downloads and runs the official XStreamity installer from GitHub. Continue?",to_fav:"To favourites",nocred:"No username/password found in this link",extracted:"Extracted",emu:"Emu",active:"Running",stopped:"Stopped",is_default:"Default",switch_to:"Switch to this",chk:"Check subscription",st:"Status",exp:"Expires",left:"Left",days:"days",unl:"No expiry set",conn:"Connections",trial:"Trial",expired:"Expired",iptv:"IPTV",iptv_add:"Add IPTV subscription",name_ph:"List name",host_ph:"Server (e.g. example.com)",user_ph:"Username",pass_ph:"Password",url_ph:"Or a ready URL (optional, replaces the fields above)",add:"Add",del:"Delete",noplugin:"Plugin is not installed on this receiver",added:"Added. Open the plugin and reload the lists"}};
 let lang=localStorage.getItem("lang")||"ar",curDir="",curFile="",timer=null;
 const t=k=>(T[lang]&&T[lang][k])||k;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -178,6 +188,27 @@ if(!j.ok){con.textContent=j.error||t("err");return}const i=j.info;let s=t("parse
 if(i.created)s+="! "+t("created_note")+"\n";if(i.note)s+="! "+i.note+"\n";
 if(j.job)poll(j.job,con,iptv,s+"\n");else{con.textContent=s;iptv()}}
 
+
+/* library */
+let LIB=[],libCat="all";const CATS=["all","tools","system","plugins","network","mine"];
+const libTitle=x=>x.builtin?(lang==="ar"?x.ar:x.en):x.title,libDesc=x=>x.builtin?(lang==="ar"?x.desc_ar:x.desc_en):(x.desc||"");
+async function lib(){const j=await api("/api/library");LIB=j.items||[];renderLib()}
+function renderLib(){const q=($("#libQ").value||"").toLowerCase();
+$("#libCats").innerHTML=CATS.map(c=>`<button class="${c===libCat?"":"sec"}" data-c="${c}">${t("cat_"+c)}</button>`).join("");
+$$("#libCats button").forEach(b=>b.onclick=()=>{libCat=b.dataset.c;renderLib()});
+const items=LIB.filter(x=>(libCat==="all"||(libCat==="mine"?!x.builtin:x.cat===libCat))&&(!q||(libTitle(x)+" "+libDesc(x)+" "+(x.pkg||x.cmd||"")).toLowerCase().includes(q)));
+$("#libList").innerHTML=items.length?items.map(x=>{const c=x.pkg?"opkg install "+x.pkg:x.cmd;
+return `<div class="it" style="align-items:flex-start"><div class="nm"><b>${esc(libTitle(x))} ${x.installed?`<span class="tag">${t("installed")}</span>`:""}</b><small>${esc(libDesc(x))}</small><small style="display:block;font-family:Consolas,monospace">${esc(c.length>110?c.slice(0,110)+"…":c)}</small></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">${x.pkg?(x.installed?`<button class="bad" data-id="${esc(x.id)}" data-a="remove">${t("remove")}</button>`:`<button class="ok" data-id="${esc(x.id)}" data-a="install">${t("install")}</button>`):`<button class="ok" data-id="${esc(x.id)}" data-a="run" data-cf="${x.confirm?1:0}">${t("run")}</button>`}${x.builtin?"":`<button class="sec" data-id="${esc(x.id)}" data-a="edit">${t("edit")}</button><button class="sec" data-id="${esc(x.id)}" data-a="delete">${t("del")}</button>`}</div></div>`}).join(""):t("none");
+$$("#libList button").forEach(b=>b.onclick=()=>libAct(b))}
+async function libAct(b){const id=b.dataset.id,a=b.dataset.a,x=LIB.find(y=>y.id===id);
+if(a==="edit"){$("#lbId").value=id;$("#lbTitle").value=x.title;$("#lbCat").value=x.cat;$("#lbCmd").value=x.cmd;$("#lbDesc").value=x.desc||"";$("#lbForm").scrollIntoView();return}
+if(a==="delete"){if(!confirm(t("confirm")))return;await api("/api/lib_delete",{id});lib();return}
+if((a==="remove"||b.dataset.cf==="1")&&!confirm(t("confirm")))return;
+runJob("/api/lib_run",{id:id,action:a},$("#libCon"),lib)}
+async function libSave(){const j=await api("/api/lib_save",{id:$("#lbId").value,title:$("#lbTitle").value,cat:$("#lbCat").value,cmd:$("#lbCmd").value,desc:$("#lbDesc").value});
+if(!j.ok){alert(j.error||t("err"));return}$("#lbId").value="";["lbTitle","lbCmd","lbDesc"].forEach(i=>$("#"+i).value="");lib()}
+
 /* services */
 async function serv(){const j=await api("/api/services");$("#procCon").textContent=j.procs.length?j.procs.join("\n"):t("none");
 $("#servList").innerHTML=j.scripts.length?j.scripts.map(n=>`<div class="it"><div class="nm"><b>${esc(n)}</b></div>
@@ -201,11 +232,11 @@ const j=await api("/api/shell",{cmd:c});o.textContent+=(j.out||"");o.scrollTop=o
 
 async function boot(){clearInterval(timer);try{await dash();cmds();timer=setInterval(()=>{if($("#tab-dash").classList.contains("on"))dash().catch(()=>{})},3000)}catch(e){}}
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#nav button").forEach(x=>x.classList.toggle("on",x===b));$$(".tab").forEach(x=>x.classList.toggle("on",x.id==="tab-"+b.dataset.tab));
-if(b.dataset.tab==="serv")serv();if(b.dataset.tab==="emu")emu();if(b.dataset.tab==="iptv")iptv();if(b.dataset.tab==="files")files("");if(b.dataset.tab==="dash")dash()};
+if(b.dataset.tab==="serv")serv();if(b.dataset.tab==="lib")lib();if(b.dataset.tab==="emu")emu();if(b.dataset.tab==="iptv")iptv();if(b.dataset.tab==="files")files("");if(b.dataset.tab==="dash")dash()};
 $("#loginBtn").onclick=login;$("#pin").onkeydown=e=>{if(e.key==="Enter")login()};
-$("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);applyLang();cmds().catch(()=>{})};
+$("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);applyLang();cmds().catch(()=>{});if(LIB.length)renderLib()};
 $("#outBtn").onclick=async()=>{await api("/api/logout",{});showLogin()};
-$("#smGo").onclick=smartAdd;$("#pkgGo").onclick=pkgSearch;$("#pkgQ").onkeydown=e=>{if(e.key==="Enter")pkgSearch()};
+$("#smGo").onclick=smartAdd;$("#lbSave").onclick=libSave;$("#libQ").oninput=renderLib;$("#pkgGo").onclick=pkgSearch;$("#pkgQ").onkeydown=e=>{if(e.key==="Enter")pkgSearch()};
 $("#pkgUrlGo").onclick=()=>{const u=$("#pkgUrl").value.trim();if(u)runJob("/api/pkg_url",{url:u},$("#instCon"))};
 $("#edSave").onclick=async()=>{const j=await api("/api/file",{path:curFile,content:$("#edText").value});alert(j.ok?t("saved"):(j.error||t("err")))};
 $("#edClose").onclick=()=>files(curDir);
