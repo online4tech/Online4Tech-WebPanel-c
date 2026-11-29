@@ -2,11 +2,11 @@
 # Rebuilds the .ipk from the files in this repo (run on a PC / Linux / Termux).
 set -e
 cd "$(dirname "$0")"
-NAME="enigma2-plugin-extensions-online4techpanel"
+NAME="enigma2-plugin-extensions-online4tech-web-control"
 VER=$(grep '^Version:' CONTROL/control | awk '{print $2}')
 W=$(mktemp -d)
 mkdir -p "$W/data/usr/lib/enigma2/python/Plugins/Extensions"
-cp -r Online4TechPanel "$W/data/usr/lib/enigma2/python/Plugins/Extensions/"
+cp -r Online4TechWebControl "$W/data/usr/lib/enigma2/python/Plugins/Extensions/"
 find "$W" -name "__pycache__" -prune -exec rm -rf {} +
 echo "2.0" > "$W/debian-binary"
 (cd CONTROL && tar --owner=0 --group=0 -czf "$W/control.tar.gz" ./control ./postinst ./prerm)

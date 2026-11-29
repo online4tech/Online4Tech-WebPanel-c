@@ -1,4 +1,4 @@
-# Online4Tech Web Panel
+# online4tech-web-control
 
 بلجن لأجهزة **Enigma2** (Python 3) يفتح لوحة تحكم على المتصفح عن طريق `http://IP-الرسيفر:9090`
 
@@ -15,10 +15,10 @@ wget -qO- https://raw.githubusercontent.com/online4tech/Online4Tech-WebPanel/mai
 أو يدويًا: ارفع ملف الـ `.ipk` إلى `/tmp` ثم:
 
 ```
-opkg install /tmp/enigma2-plugin-extensions-online4techpanel_1.4_all.ipk
+opkg install /tmp/enigma2-plugin-extensions-online4tech-web-control_1.5_all.ipk
 ```
 
-أعد تشغيل الواجهة، ثم افتح **Plugins > Online4Tech Web Panel** واضغط **الأخضر**.
+أعد تشغيل الواجهة، ثم افتح **Plugins > online4tech-web-control** واضغط **الأخضر**.
 الرمز السري (PIN) يظهر على شاشة البلجن، وتدخل به من المتصفح.
 
 ## المميزات / Features
@@ -43,7 +43,7 @@ opkg install /tmp/enigma2-plugin-extensions-online4techpanel_1.4_all.ipk
 ## الحذف / Uninstall
 
 ```
-opkg remove enigma2-plugin-extensions-online4techpanel
+opkg remove enigma2-plugin-extensions-online4tech-web-control
 rm -rf /etc/o4t_panel
 ```
 
@@ -52,10 +52,10 @@ rm -rf /etc/o4t_panel
 ```
 Online4Tech-WebPanel/
 ├── install.sh              # التركيب بسطر واحد
-├── enigma2-plugin-extensions-online4techpanel_1.4_all.ipk
+├── enigma2-plugin-extensions-online4tech-web-control_1.5_all.ipk
 ├── build_ipk.sh            # إعادة بناء الـ ipk
 ├── CONTROL/                # بيانات الحزمة
-└── Online4TechPanel/       # كود البلجن
+└── Online4TechWebControl/       # كود البلجن
     ├── plugin.py           # شاشة البلجن (فتح/قفل)
     ├── panel_server.py     # سيرفر الويب (بايثون فقط بدون مكتبات)
     └── index.html          # صفحة البانل
@@ -85,3 +85,14 @@ Online4Tech-WebPanel/
    - المسلسلات تُحمَّل بعدد محدود (الافتراضي 30 مسلسلًا) لأن كل مسلسل يحتاج طلبًا مستقلًا من السيرفر.
    - روابط M3U العادية (بدون يوزر وباسورد) تُحوَّل مباشرة إلى باقات.
 5. إعادة الإضافة لنفس الاسم تستبدل الباقات القديمة، وملف `bouquets.tv.o4t.bak` نسخة احتياطية قبل أول تعديل.
+
+## الترقية من الاسم القديم / Upgrading from the old name
+
+الاسم القديم للحزمة كان `online4techpanel`. أمر التركيب بسطر واحد (`install.sh`) يحذفه تلقائيًا.
+لو ركّبت الـ ipk يدويًا، نفّذ أولًا:
+
+```
+opkg remove enigma2-plugin-extensions-online4techpanel
+```
+
+رمز الدخول (PIN) والإعدادات في `/etc/o4t_panel` تبقى كما هي.

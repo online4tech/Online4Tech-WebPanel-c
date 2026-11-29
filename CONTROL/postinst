@@ -1,8 +1,10 @@
 #!/bin/sh
 mkdir -p /etc/o4t_panel
 [ -f /etc/o4t_panel/autostart ] || touch /etc/o4t_panel/autostart
+# remove the old folder of the previous name (online4techpanel) if it is still there
+rm -rf /usr/lib/enigma2/python/Plugins/Extensions/Online4TechPanel
 if ! python3 -c "import http.server, json, subprocess" 2>/dev/null; then
   echo "Missing Python modules. Run: opkg install python3-netserver python3-json python3-shell"
 fi
-echo "Online4Tech Web Panel installed. Restart GUI, then open the plugin."
+echo "online4tech-web-control installed. Restart GUI, then open the plugin."
 exit 0
