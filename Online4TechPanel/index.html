@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online4Tech Panel</title>
+<style>
+:root{--bg:#0d141c;--card:#16212c;--card2:#1c2a38;--line:#2a3a4b;--tx:#e8eef4;--mut:#8fa1b3;--ac:#2f8cff;--ok:#19c37d;--warn:#f5a524;--bad:#ef4444}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--ac);color:#fff;font-size:14px}
+button.sec{background:var(--card2);border:1px solid var(--line);color:var(--tx)}
+button.ok{background:var(--ok)}button.bad{background:var(--bad)}button:disabled{opacity:.5}
+input,textarea{font-family:inherit;background:#0f1923;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px;font-size:14px;width:100%}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(90deg,#0b4f9c,#0b5cad);position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0;flex:1}header h1 span{opacity:.75;font-weight:400;font-size:13px}
+header button{background:rgba(255,255,255,.16);padding:7px 12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{background:transparent;color:var(--mut);white-space:nowrap}
+nav button.on{background:var(--ac);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:600}
+.big{font-size:24px;font-weight:700}.sub{color:var(--mut);font-size:12px;margin-top:4px;direction:ltr;text-align:start}
+.bar{height:8px;background:#0f1923;border-radius:6px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.btns button{padding:14px;text-align:start}
+.con{background:#070c11;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:110px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-all;font:12.5px/1.5 Consolas,monospace;direction:ltr;text-align:left;color:#b8f5d3}
+.row{display:flex;gap:8px;margin-bottom:12px}.row input{flex:1}
+.list .it{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.it .nm{flex:1;min-width:0;direction:ltr;text-align:left}.it .nm b{display:block;word-break:break-all}.it .nm small{color:var(--mut)}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--ok);color:#042}
+.crumb{color:var(--mut);margin-bottom:10px;direction:ltr;text-align:left;word-break:break-all}
+.dirI{cursor:pointer}.dirI:hover{background:var(--card2)}
+textarea{min-height:340px;font:13px/1.5 Consolas,monospace;direction:ltr;text-align:left}
+#login{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;z-index:20}
+#login .box{width:min(360px,92vw);text-align:center}
+#login h2{margin:6px 0 4px}#login p{color:var(--mut);margin:0 0 18px;font-size:13px}
+#login input{text-align:center;font-size:22px;letter-spacing:6px;margin-bottom:12px}
+#msg{color:var(--bad);min-height:20px;margin-top:8px;font-size:13px}
+.logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#0b5cad,#2f8cff);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:0 auto 12px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><div class="logo">O4</div><h2>Online4Tech Panel</h2><p data-i="login_hint"></p>
+<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><button id="loginBtn" style="width:100%" data-i="login"></button><div id="msg"></div></div></div>
+
+<header><h1>Online4Tech <span>Web Panel</span></h1><button id="langBtn">EN</button><button id="outBtn" data-i="logout"></button></header>
+<nav id="nav">
+<button data-tab="dash" class="on" data-i="dash"></button><button data-tab="cmds" data-i="cmds"></button><button data-tab="inst" data-i="inst"></button><button data-tab="iptv" data-i="iptv"></button>
+<button data-tab="emu" data-i="emu"></button><button data-tab="serv" data-i="serv"></button><button data-tab="files" data-i="files"></button><button data-tab="term" data-i="term"></button>
+</nav>
+<main>
+<section class="tab on" id="tab-dash"><div class="grid" id="dashGrid"></div></section>
+
+<section class="tab" id="tab-cmds"><div class="btns" id="cmdBtns"></div><div class="con" id="cmdCon"></div></section>
+
+<section class="tab" id="tab-inst">
+<div class="row"><input id="pkgQ" data-p="search_ph"><button id="pkgGo" data-i="search"></button></div>
+<div class="card list" id="pkgList" style="margin-bottom:12px"></div>
+<div class="row"><input id="pkgUrl" dir="ltr" placeholder="https://.../plugin.ipk"><button id="pkgUrlGo" class="ok" data-i="inst_url"></button></div>
+<div class="con" id="instCon"></div></section>
+
+<section class="tab" id="tab-iptv">
+<div class="card" style="margin-bottom:12px"><h3 data-i="iptv_add"></h3>
+<textarea id="smText" dir="ltr" data-p="sm_ph" spellcheck="false" style="min-height:90px"></textarea>
+<div class="row" style="margin-top:10px"><input id="smName" data-p="name_ph"></div>
+<label class="sub" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="smBq" checked style="width:auto"><span data-i="sm_bq"></span></label>
+<label class="sub" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="smNest" checked style="width:auto"><span data-i="sm_nest"></span></label>
+<div class="row" style="align-items:center"><input id="smSer" type="number" value="30" min="0" max="300" style="max-width:100px"><span class="sub" data-i="sm_ser"></span></div>
+<button class="ok" id="smGo" data-i="add"></button></div>
+<div id="plugCard" style="margin-bottom:12px"></div>
+<div class="con" id="smCon" style="margin-bottom:12px;display:none"></div>
+<div id="iptvList"></div></section>
+<section class="tab" id="tab-emu">
+<div class="card list" id="emuList" style="margin-bottom:12px"></div>
+<div class="card" style="margin-bottom:12px"><h3 data-i="procs"></h3><div class="con" id="emuProcs" style="min-height:60px"></div></div>
+<div class="con" id="emuCon"></div></section>
+<section class="tab" id="tab-serv"><div class="card list" id="servList" style="margin-bottom:12px"></div>
+<div class="card" style="margin-bottom:12px"><h3 data-i="procs"></h3><div class="con" id="procCon" style="min-height:60px"></div></div>
+<div class="con" id="servCon"></div></section>
+
+<section class="tab" id="tab-files"><div class="crumb" id="crumb"></div><div class="card list" id="fileList"></div>
+<div id="editor" style="display:none;margin-top:12px"><div class="crumb" id="edPath"></div><textarea id="edText" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px"><button class="ok" id="edSave" data-i="save"></button><button class="sec" id="edClose" data-i="close"></button></div></div></section>
+
+<section class="tab" id="tab-term"><div class="row"><input id="termIn" dir="ltr" data-p="cmd_ph"><button id="termGo" data-i="run"></button></div><div class="con" id="termCon" style="min-height:300px"></div></section>
+</main>
+<footer>Online4Tech Panel v1.4</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={ar:{login_hint:"أدخل الرمز الظاهر على شاشة الرسيفر داخل البلجن",login:"دخول",logout:"خروج",wrong:"الرمز غير صحيح",locked:"محاولات كثيرة، انتظر دقيقة",
+dash:"الرئيسية",cmds:"الأوامر",inst:"التثبيت",serv:"الخدمات",files:"الملفات",term:"الطرفية",cpu:"المعالج",ram:"الرام",flash:"الفلاش",disk:"القرص",temp:"الحرارة",uptime:"مدة التشغيل",ip:"العنوان",image:"الصورة",load:"الحِمل",
+search:"بحث",search_ph:"اسم الحزمة (مثال: oscam)",inst_url:"تثبيت من رابط",install:"تثبيت",remove:"حذف",installed:"مثبّتة",procs:"العمليات الجارية",none:"لا يوجد",
+start:"تشغيل",stop:"إيقاف",restart:"إعادة",save:"حفظ",close:"إغلاق",saved:"تم الحفظ",run:"تنفيذ",cmd_ph:"اكتب أمراً ثم Enter",confirm:"هل أنت متأكد؟",running:"جارٍ التنفيذ...",done:"انتهى",scheduled:"سيتم التنفيذ خلال ثوانٍ",roots:"المجلدات",up:"للأعلى",err:"خطأ",sm_ph:"الصق سطر الـ IPTV بأي صيغة: رابط M3U أو get.php أو سيرفر|يوزر|باسورد أو Server / Username / Password",sm_bq:"أضف القنوات للمفضلة (Live / VOD / Series)",sm_nest:"باقات داخل كل قسم (وإلا قائمة واحدة بعناوين)",sm_ser:"أقصى عدد مسلسلات تُحمَّل (0 = تخطي)",parsed:"تم التعرف على",added_to:"أُضيف إلى",exists:"موجود من قبل",created_note:"لا يوجد بلجن IPTV: تم إنشاء ملف القوائم لـ XStreamity",plugins:"بلجنات IPTV على الرسيفر",notinst:"غير مثبّت",recommend:"لا يوجد بلجن IPTV. أنصح بـ XStreamity (يدعم Live وVOD وSeries وحسابات Xtream Codes).",install_x:"تثبيت XStreamity",confirm_inst:"سيتم تحميل وتشغيل مثبّت XStreamity الرسمي من GitHub. متأكد؟",to_fav:"للمفضلة",nocred:"ما لقيت يوزر وباسورد في الرابط",extracted:"تم استخراج",emu:"الإيمو",active:"يعمل",stopped:"متوقف",is_default:"الافتراضي",switch_to:"تشغيل هذا",chk:"فحص الاشتراك",st:"الحالة",exp:"ينتهي في",left:"المتبقي",days:"يوم",unl:"غير محدد",conn:"الاتصالات",trial:"تجريبي",expired:"منتهي",iptv:"IPTV",iptv_add:"إضافة اشتراك IPTV",name_ph:"اسم القائمة",host_ph:"السيرفر (مثال: example.com)",user_ph:"اسم المستخدم",pass_ph:"كلمة المرور",url_ph:"أو رابط جاهز (اختياري، بدل الحقول فوق)",add:"إضافة",del:"حذف",noplugin:"البلجن غير مثبّت على الرسيفر",added:"تمت الإضافة. افتح البلجن وحدّث القوائم"},
+en:{login_hint:"Enter the PIN shown on the receiver screen in the plugin",login:"Login",logout:"Logout",wrong:"Wrong PIN",locked:"Too many attempts, wait a minute",
+dash:"Dashboard",cmds:"Commands",inst:"Install",serv:"Services",files:"Files",term:"Terminal",cpu:"CPU",ram:"RAM",flash:"Flash",disk:"Disk",temp:"Temp",uptime:"Uptime",ip:"Address",image:"Image",load:"Load",
+search:"Search",search_ph:"Package name (e.g. oscam)",inst_url:"Install from URL",install:"Install",remove:"Remove",installed:"installed",procs:"Running processes",none:"None",
+start:"Start",stop:"Stop",restart:"Restart",save:"Save",close:"Close",saved:"Saved",run:"Run",cmd_ph:"Type a command and press Enter",confirm:"Are you sure?",running:"Running...",done:"Done",scheduled:"Will run in a few seconds",roots:"Folders",up:"Up",err:"Error",sm_ph:"Paste your IPTV line in any format: M3U link, get.php, host|user|pass or Server / Username / Password",sm_bq:"Add channels to favourites (Live / VOD / Series)",sm_nest:"Category bouquets inside each section (otherwise one list with headers)",sm_ser:"Max series to load (0 = skip)",parsed:"Detected",added_to:"Added to",exists:"already exists",created_note:"No IPTV plugin found: created the XStreamity playlist file",plugins:"IPTV plugins on this receiver",notinst:"Not installed",recommend:"No IPTV plugin found. I recommend XStreamity (supports Live, VOD, Series and Xtream Codes accounts).",install_x:"Install XStreamity",confirm_inst:"This downloads and runs the official XStreamity installer from GitHub. Continue?",to_fav:"To favourites",nocred:"No username/password found in this link",extracted:"Extracted",emu:"Emu",active:"Running",stopped:"Stopped",is_default:"Default",switch_to:"Switch to this",chk:"Check subscription",st:"Status",exp:"Expires",left:"Left",days:"days",unl:"No expiry set",conn:"Connections",trial:"Trial",expired:"Expired",iptv:"IPTV",iptv_add:"Add IPTV subscription",name_ph:"List name",host_ph:"Server (e.g. example.com)",user_ph:"Username",pass_ph:"Password",url_ph:"Or a ready URL (optional, replaces the fields above)",add:"Add",del:"Delete",noplugin:"Plugin is not installed on this receiver",added:"Added. Open the plugin and reload the lists"}};
+let lang=localStorage.getItem("lang")||"ar",curDir="",curFile="",timer=null;
+const t=k=>(T[lang]&&T[lang][k])||k;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("#langBtn").textContent=lang==="ar"?"EN":"عربي";
+$$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$$("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));}
+async function api(p,body){const o=body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)};
+const r=await fetch(p,o);if(r.status===401&&p!=="/api/login"){showLogin();throw new Error("auth")}let j;try{j=await r.json()}catch(e){j={ok:false,error:"bad response"}}j._s=r.status;return j}
+function showLogin(){$("#login").style.display="flex";clearInterval(timer);$("#pin").focus()}
+async function login(){const j=await api("/api/login",{pin:$("#pin").value});if(j.ok){$("#login").style.display="none";$("#pin").value="";$("#msg").textContent="";boot()}else $("#msg").textContent=j._s===429?t("locked"):t("wrong")}
+async function poll(id,el,after,pre){pre=pre||"";el.textContent=pre+t("running");for(;;){const j=await api("/api/job?id="+id);if(!j.ok){el.textContent=t("err");return}
+el.textContent=pre+(j.out||t("running"));el.scrollTop=el.scrollHeight;if(j.done){el.textContent+="\n["+t("done")+" rc="+j.rc+"]";if(after)after();return}await new Promise(r=>setTimeout(r,700))}}
+async function runJob(p,body,el,after){const j=await api(p,body);if(j.job)poll(j.job,el,after);else el.textContent=j.msg?t(j.msg):(j.error||t("err"))}
+
+/* dashboard */
+function col(p){return p>=90?"var(--bad)":p>=70?"var(--warn)":"var(--ok)"}
+function card(title,big,sub,pct){return `<div class="card"><h3>${esc(title)}</h3><div class="big">${esc(big)}</div><div class="sub">${esc(sub||"")}</div>${pct==null?"":`<div class="bar"><i style="width:${pct}%;background:${col(pct)}"></i></div>`}</div>`}
+async function dash(){const s=await api("/api/status");let h="";
+h+=card(t("cpu"),s.cpu+"%",t("load")+": "+s.load,s.cpu);
+h+=card(t("ram"),s.ram.pct+"%",s.ram.used+" / "+s.ram.total+" MB",s.ram.pct);
+if(s.flash)h+=card(t("flash"),s.flash.pct+"%",s.flash.used+" / "+s.flash.total+" MB",s.flash.pct);
+if(s.disk)h+=card(t("disk")+" "+s.disk.name,s.disk.pct+"%",(s.disk.used/1024).toFixed(1)+" / "+(s.disk.total/1024).toFixed(1)+" GB",s.disk.pct);
+h+=card(t("temp"),s.temp==null?"N/A":s.temp+" °C","",s.temp==null?null:Math.min(100,Math.round(s.temp/90*100)));
+h+=card(t("uptime"),s.uptime,"");h+=card(t("ip"),s.ip,"port "+s.port);h+=card(t("image"),s.image,"");
+$("#dashGrid").innerHTML=h}
+
+/* commands */
+async function cmds(){const l=await api("/api/commands");$("#cmdBtns").innerHTML="";l.forEach(c=>{const b=document.createElement("button");b.className=c.danger?"sec":"";b.textContent=(lang==="ar"?c.ar:c.en);
+if(c.danger)b.style.borderColor="var(--bad)";b.onclick=()=>{if(c.danger&&!confirm(t("confirm")))return;runJob("/api/cmd",{id:c.id},$("#cmdCon"))};$("#cmdBtns").appendChild(b)})}
+
+/* install */
+async function pkgSearch(){const q=$("#pkgQ").value.trim();if(!q)return;$("#pkgList").innerHTML="...";const j=await api("/api/pkgs?q="+encodeURIComponent(q));
+if(!j.ok||!j.items.length){$("#pkgList").textContent=t("none");return}
+$("#pkgList").innerHTML=j.items.map(p=>`<div class="it"><div class="nm"><b>${esc(p.name)} ${p.installed?`<span class="tag">${t("installed")}</span>`:""}</b><small>${esc(p.ver)} ${esc(p.desc)}</small></div>
+<button class="${p.installed?"bad":"ok"}" data-n="${esc(p.name)}" data-a="${p.installed?"remove":"install"}">${p.installed?t("remove"):t("install")}</button></div>`).join("");
+$$("#pkgList button").forEach(b=>b.onclick=()=>runJob("/api/pkg",{name:b.dataset.n,action:b.dataset.a},$("#instCon"),pkgSearch))}
+
+
+
+function parseLink(v){try{const u=new URL(v.trim());if(!/^https?:$/.test(u.protocol))return null;let user=u.searchParams.get("username"),pw=u.searchParams.get("password");
+if(!user||!pw){const seg=u.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+if(seg.length>=3&&["live","movie","series","timeshift"].includes(seg[0].toLowerCase())){user=seg[1];pw=seg[2]}else if(seg.length===3&&/^\d+(\.\w+)?$/.test(seg[2])){user=seg[0];pw=seg[1]}}
+if(!user||!pw)return null;return{host:u.hostname,port:u.port||(u.protocol==="https:"?"443":"80"),user:user,pass:pw}}catch(e){return null}}
+function onLink(){const v=$("#ipUrl").value;const o=$("#ipParsed");if(!v.trim()){o.textContent="";return}const p=parseLink(v);
+if(!p){o.style.color="var(--warn)";o.textContent=t("nocred");return}
+$("#ipHost").value=p.host;$("#ipPort").value=p.port;$("#ipUser").value=p.user;$("#ipPass").value=p.pass;o.style.color="var(--ok)";o.style.direction="ltr";o.style.textAlign="start";o.textContent=t("extracted")+": "+p.host+":"+p.port+" | "+p.user}
+
+/* iptv */
+async function iptv(){plugCard();const j=await api("/api/iptv");let h="";
+Object.keys(j.targets).forEach(k=>{const x=j.targets[k];h+=`<div class="card list" style="margin-bottom:10px"><h3>${esc(k)}</h3>`+(!x.installed?`<div class="sub">${t("noplugin")}</div>`:(x.items.length?x.items.map(e=>`<div class="it"><div class="nm"><b>${esc(e.name||"-")}</b><small>${esc(e.host)}${e.user?" | "+esc(e.user):""}</small></div><button class="sec" data-bq="1" data-tg="${esc(k)}" data-idx="${e.i}">${t("to_fav")}</button><button class="sec" data-chk="1" data-tg="${esc(k)}" data-idx="${e.i}">${t("chk")}</button><button class="bad" data-tg="${esc(k)}" data-idx="${e.i}">${t("del")}</button></div><div class="sub" id="chk-${esc(k)}-${e.i}" style="padding:0 4px 8px"></div>`).join(""):`<div class="sub">${t("none")}</div>`))+"</div>"});
+$("#iptvList").innerHTML=h;$$("#iptvList button").forEach(b=>b.onclick=async()=>{if(b.dataset.bq){const c=$("#smCon");c.style.display="block";runJob("/api/iptv_bouquets",{target:b.dataset.tg,index:+b.dataset.idx,nested:$("#smNest").checked,series_limit:+$("#smSer").value||0},c);return}if(b.dataset.chk){const o=$("#chk-"+b.dataset.tg+"-"+b.dataset.idx);o.textContent="...";const r=await api("/api/iptv_check",{target:b.dataset.tg,index:+b.dataset.idx});
+if(!r.ok){o.style.color="var(--bad)";o.textContent=r.error||t("err");return}const i=r.info;const bad=(i.days!==null&&i.days<0)||(i.status&&i.status!=="Active");const warn=i.days!==null&&i.days<=7;
+o.style.color=bad?"var(--bad)":warn?"var(--warn)":"var(--ok)";o.style.direction="ltr";o.style.textAlign="start";
+o.textContent=t("st")+": "+(i.status||"-")+(i.trial?" ("+t("trial")+")":"")+"  |  "+t("exp")+": "+(i.expires||t("unl"))+(i.days!==null?"  |  "+t("left")+": "+(i.days<0?t("expired"):i.days+" "+t("days")):"")+"  |  "+t("conn")+": "+(i.active==null?"-":i.active)+"/"+(i.max==null?"-":i.max);return}
+if(!confirm(t("confirm")))return;await api("/api/iptv_del",{target:b.dataset.tg,index:+b.dataset.idx});iptv()})}
+async function iptvAdd(){const m=$("#ipMsg");const j=await api("/api/iptv",{target:$("#ipTarget").value,name:$("#ipName").value,host:$("#ipHost").value,port:$("#ipPort").value,user:$("#ipUser").value,pass:$("#ipPass").value,url:$("#ipUrl").value});
+m.style.color=j.ok?"var(--ok)":"var(--bad)";m.textContent=j.ok?t("added"):(j.error||t("err"));if(j.ok){["ipName","ipHost","ipUser","ipPass","ipUrl"].forEach(i=>$("#"+i).value="");iptv()}}
+
+
+/* emu */
+async function emu(){const j=await api("/api/emu");$("#emuProcs").textContent=j.procs.length?j.procs.join("\n"):t("none");
+$("#emuList").innerHTML=j.emus.length?j.emus.map(e=>`<div class="it"><div class="nm"><b>${esc(e.core)} <span class="tag" style="background:${e.running?"var(--ok)":"var(--line)"};color:${e.running?"#042":"var(--mut)"}">${e.running?t("active"):t("stopped")}</span> ${e.default?`<span class="tag" style="background:var(--ac);color:#fff">${t("is_default")}</span>`:""}</b><small>${esc(e.name)}</small></div>
+<button class="sec" data-n="${esc(e.name)}" data-a="restart">${t("restart")}</button>
+${e.running?`<button class="bad" data-n="${esc(e.name)}" data-a="stop">${t("stop")}</button>`:`<button class="ok" data-n="${esc(e.name)}" data-a="switch">${t("switch_to")}</button>`}</div>`).join(""):t("none");
+$$("#emuList button").forEach(b=>b.onclick=()=>runJob("/api/emu",{name:b.dataset.n,action:b.dataset.a},$("#emuCon"),()=>setTimeout(emu,1500)))}
+
+
+async function plugCard(){const j=await api("/api/iptv_plugins");const inst=j.plugins.filter(p=>p.installed);
+let h=`<div class="card list"><h3>${t("plugins")}</h3>`+j.plugins.map(p=>`<div class="it"><div class="nm"><b>${esc(p.name)}</b></div><span class="tag" style="background:${p.installed?"var(--ok)":"var(--line)"};color:${p.installed?"#042":"var(--mut)"}">${p.installed?t("installed"):t("notinst")}</span></div>`).join("");
+if(!inst.length)h+=`<div class="sub" style="margin:10px 0">${t("recommend")}</div><button class="ok" id="plugInst">${t("install_x")}</button>`;
+$("#plugCard").innerHTML=h+"</div>";const b=$("#plugInst");if(b)b.onclick=()=>{if(!confirm(t("confirm_inst")))return;const c=$("#smCon");c.style.display="block";runJob("/api/iptv_plugin_install",{id:"xstreamity"},c,plugCard)}}
+async function smartAdd(){const con=$("#smCon");con.style.display="block";con.textContent="...";
+const j=await api("/api/iptv_smart",{text:$("#smText").value,name:$("#smName").value,bouquets:$("#smBq").checked,nested:$("#smNest").checked,series_limit:+$("#smSer").value||0});
+if(!j.ok){con.textContent=j.error||t("err");return}const i=j.info;let s=t("parsed")+": "+i.host+(i.user?" | "+i.user:"")+"\n";
+(i.added||[]).forEach(x=>s+="+ "+t("added_to")+" "+x+"\n");(i.existing||[]).forEach(x=>s+="= "+x+" ("+t("exists")+")\n");
+if(i.created)s+="! "+t("created_note")+"\n";if(i.note)s+="! "+i.note+"\n";
+if(j.job)poll(j.job,con,iptv,s+"\n");else{con.textContent=s;iptv()}}
+
+/* services */
+async function serv(){const j=await api("/api/services");$("#procCon").textContent=j.procs.length?j.procs.join("\n"):t("none");
+$("#servList").innerHTML=j.scripts.length?j.scripts.map(n=>`<div class="it"><div class="nm"><b>${esc(n)}</b></div>
+${["start","stop","restart"].map(a=>`<button class="${a==="stop"?"bad":a==="start"?"ok":"sec"}" data-n="${esc(n)}" data-a="${a}">${t(a)}</button>`).join("")}</div>`).join(""):t("none");
+$$("#servList button").forEach(b=>b.onclick=()=>runJob("/api/service",{name:b.dataset.n,action:b.dataset.a},$("#servCon"),serv))}
+
+/* files */
+async function files(d){curDir=d||"";const j=await api("/api/files?dir="+encodeURIComponent(curDir));$("#editor").style.display="none";
+if(j.ok===false){$("#fileList").textContent=j.error;return}
+$("#crumb").textContent=j.dir||t("roots");let h="";
+if(j.dir){h+=`<div class="it dirI" data-d="${esc(j.dir.replace(/\/[^\/]*$/,"")||"")}"><div class="nm"><b>..  ${t("up")}</b></div></div>`}
+(j.roots||[]).forEach(r=>h+=`<div class="it dirI" data-d="${esc(r)}"><div class="nm"><b>📁 ${esc(r)}</b></div></div>`);
+j.entries.forEach(e=>h+=`<div class="it dirI" data-${e.dir?"d":"f"}="${esc(j.dir+"/"+e.name)}"><div class="nm"><b>${e.dir?"📁":"📄"} ${esc(e.name)}</b><small>${e.dir?"":e.size+" B"}</small></div></div>`);
+$("#fileList").innerHTML=h;$$("#fileList [data-d]").forEach(e=>e.onclick=()=>files(e.dataset.d));$$("#fileList [data-f]").forEach(e=>e.onclick=()=>openFile(e.dataset.f))}
+async function openFile(p){const j=await api("/api/file?path="+encodeURIComponent(p));if(!j.ok){alert(j.error);return}curFile=j.path;$("#edPath").textContent=j.path;$("#edText").value=j.content;$("#editor").style.display="block";$("#editor").scrollIntoView()}
+
+/* terminal */
+const hist=[];let hi=0;
+async function term(){const c=$("#termIn").value.trim();if(!c)return;hist.push(c);hi=hist.length;$("#termIn").value="";const o=$("#termCon");o.textContent+="\n$ "+c+"\n";
+const j=await api("/api/shell",{cmd:c});o.textContent+=(j.out||"");o.scrollTop=o.scrollHeight}
+
+async function boot(){clearInterval(timer);try{await dash();cmds();timer=setInterval(()=>{if($("#tab-dash").classList.contains("on"))dash().catch(()=>{})},3000)}catch(e){}}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#nav button").forEach(x=>x.classList.toggle("on",x===b));$$(".tab").forEach(x=>x.classList.toggle("on",x.id==="tab-"+b.dataset.tab));
+if(b.dataset.tab==="serv")serv();if(b.dataset.tab==="emu")emu();if(b.dataset.tab==="iptv")iptv();if(b.dataset.tab==="files")files("");if(b.dataset.tab==="dash")dash()};
+$("#loginBtn").onclick=login;$("#pin").onkeydown=e=>{if(e.key==="Enter")login()};
+$("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);applyLang();cmds().catch(()=>{})};
+$("#outBtn").onclick=async()=>{await api("/api/logout",{});showLogin()};
+$("#smGo").onclick=smartAdd;$("#pkgGo").onclick=pkgSearch;$("#pkgQ").onkeydown=e=>{if(e.key==="Enter")pkgSearch()};
+$("#pkgUrlGo").onclick=()=>{const u=$("#pkgUrl").value.trim();if(u)runJob("/api/pkg_url",{url:u},$("#instCon"))};
+$("#edSave").onclick=async()=>{const j=await api("/api/file",{path:curFile,content:$("#edText").value});alert(j.ok?t("saved"):(j.error||t("err")))};
+$("#edClose").onclick=()=>files(curDir);
+$("#termGo").onclick=term;$("#termIn").onkeydown=e=>{if(e.key==="Enter")term();else if(e.key==="ArrowUp"&&hi>0){hi--;$("#termIn").value=hist[hi]}else if(e.key==="ArrowDown"&&hi<hist.length-1){hi++;$("#termIn").value=hist[hi]}};
+applyLang();api("/api/status").then(boot).catch(()=>{});
+</script>
+</body></html>
