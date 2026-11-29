@@ -46,9 +46,6 @@ if ! grep -q "PluginDescriptor" "$TMP/plugin.py"; then
 fi
 
 pkill -f panel_server.py 2>/dev/null
-# remove the old package name if it was installed
-command -v opkg >/dev/null 2>&1 && opkg remove enigma2-plugin-extensions-online4techpanel >/dev/null 2>&1
-rm -rf "$PLUGIN_ROOT/Online4TechPanel"
 
 rm -rf "$DIR"; mkdir -p "$DIR"
 cp "$TMP"/* "$DIR"/

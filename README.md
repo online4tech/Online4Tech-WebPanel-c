@@ -22,10 +22,10 @@ wget -qO- https://raw.githubusercontent.com/online4tech/Online4Tech-WebPanel-c/m
 يعيد تشغيل الواجهة تلقائيًا، ثم افتح **Plugins > online4tech-web-control** واضغط **الأخضر**.
 الرمز السري (PIN) يظهر على شاشة البلجن، وتدخل به من المتصفح.
 
-تركيب بديل بالـ ipk: ارفع ملف `enigma2-plugin-extensions-online4tech-web-control_1.7_all.ipk` إلى `/tmp` ثم:
+تركيب بديل بالـ ipk: ارفع ملف `enigma2-plugin-extensions-online4tech-web-control_1.8_all.ipk` إلى `/tmp` ثم:
 
 ```
-opkg install /tmp/enigma2-plugin-extensions-online4tech-web-control_1.7_all.ipk
+opkg install /tmp/enigma2-plugin-extensions-online4tech-web-control_1.8_all.ipk
 ```
 
 ## المميزات / Features
@@ -91,17 +91,6 @@ Online4Tech-WebPanel-c/
    - المسلسلات تُحمَّل بعدد محدود (الافتراضي 30 مسلسلًا) لأن كل مسلسل يحتاج طلبًا مستقلًا من السيرفر.
    - روابط M3U العادية (بدون يوزر وباسورد) تُحوَّل مباشرة إلى باقات.
 5. إعادة الإضافة لنفس الاسم تستبدل الباقات القديمة، وملف `bouquets.tv.o4t.bak` نسخة احتياطية قبل أول تعديل.
-
-## الترقية من الاسم القديم / Upgrading from the old name
-
-الاسم القديم للحزمة كان `online4techpanel`. أمر التركيب بسطر واحد (`install.sh`) يحذفه تلقائيًا.
-لو ركّبت الـ ipk يدويًا، نفّذ أولًا:
-
-```
-opkg remove enigma2-plugin-extensions-online4techpanel
-```
-
-رمز الدخول (PIN) والإعدادات في `/etc/o4t_panel` تبقى كما هي.
 
 ## مكتبة الأوامر / Command library (v1.6)
 

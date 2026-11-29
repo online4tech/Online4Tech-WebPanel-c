@@ -2,6 +2,7 @@
 # Rebuilds the .ipk from the files in this repo (run on a PC / Linux / Termux).
 set -e
 cd "$(dirname "$0")"
+chmod 755 CONTROL/postinst CONTROL/prerm 2>/dev/null || true
 NAME="enigma2-plugin-extensions-online4tech-web-control"
 VER=$(grep '^Version:' CONTROL/control | awk '{print $2}')
 W=$(mktemp -d)
